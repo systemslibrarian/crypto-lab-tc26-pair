@@ -300,8 +300,8 @@ h3 { font-size: 1.2rem; line-height: 1.3; }
 .button-secondary { background-color: transparent; color: var(--text); }
 .button-warning { border-color: var(--alarm); background-color: var(--alarm-bg); color: var(--alarm); }
 .button-danger { border-color: var(--danger); background-color: var(--danger-bg); color: var(--danger); }
-.button:hover:not(:disabled) { filter: brightness(1.12); }
-.button:disabled { cursor: not-allowed; filter: grayscale(0.5); opacity: 0.55; }
+.button:hover:not(:disabled):not([aria-disabled="true"]) { filter: brightness(1.12); }
+.button:disabled, .button[aria-disabled="true"] { cursor: not-allowed; filter: grayscale(0.5); opacity: 0.55; }
 .proof-actions, .button-row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
 
 .cheat-result {

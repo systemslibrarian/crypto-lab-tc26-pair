@@ -150,6 +150,7 @@ app.innerHTML = `
           <span class="runtime-chip">QApp C &rarr; WASM</span>
         </div>
         <p class="scope-note">This signer uses a published fixture key and fresh randomness. Anyone with the fixture can sign under the same key.</p>
+        <p class="scope-note" data-negative-claim="shipovnik-security">Fireblocks reported practical signature forgery in both published Shipovnik reference implementations on September 28, 2026. A passing sample shows that this verifier accepts that sample. Use this exhibit to study the protocol. <a href="https://quantumalliance.foundation/registry/algorithms/shipovnik/" target="_blank" rel="noopener">Shipovnik security summary</a></p>
         <label for="ship-message">Message</label>
         <textarea id="ship-message" rows="3" maxlength="160">test test test</textarea>
         <div class="button-row">
@@ -170,8 +171,8 @@ app.innerHTML = `
       <div class="pane-heading">
         <div>
           <p class="eyebrow">Stateless hash-based signature</p>
-          <h2>Keep the tree. Change the hash slots.</h2>
-          <p class="pane-intro">Hash-based signatures authenticate one-time keys through Merkle trees. Hypericum uses the SPHINCS+ family shape, with GOST Streebog filling the compression and message-hash roles.</p>
+          <h2>Explore Hypericum’s hash slots</h2>
+          <p class="pane-intro">Hash-based signatures authenticate one-time keys through Merkle trees. Hypericum builds on SPHINCS+ and SPHINCS+C. It uses GOST Streebog, compresses addresses and uses its own parameter sets. The four-leaf model isolates the tree hashing.</p>
         </div>
         <div class="kat-badge is-running" id="hyper-kat-badge" data-state="running" role="status" aria-live="polite">
           <span class="kat-mark">RUN</span><span>QApp KAT loading</span>
@@ -270,7 +271,7 @@ app.innerHTML = `
 
       <aside class="real-world" aria-labelledby="real-world-title">
         <div><p class="eyebrow">Real-world context</p><h3 id="real-world-title">TC26 and national primitives</h3></div>
-        <p>TC26 is Russia's cryptographic standardization body. These proposals pair post-quantum signature structures with GOST Streebog, while the reference implementations used here were published by QApp under BSD-2-Clause terms.</p>
+        <p>Technical Committee 26 develops cryptography standards and supports Russia’s national standardization body. These two proposals combine post-quantum signature structures with GOST Streebog. QApp published the reference implementations under BSD-2-Clause terms.</p>
       </aside>
 
       <nav class="related-links" aria-label="Related Crypto Lab demos">
@@ -284,6 +285,8 @@ app.innerHTML = `
           <li><a href="https://github.com/QAPP-tech/shipovnik_tc26" target="_blank" rel="noopener">QAPP-tech/shipovnik_tc26</a>, pinned at <code>a9139ef</code>.</li>
           <li><a href="https://github.com/QAPP-tech/hypericum_tc26" target="_blank" rel="noopener">QAPP-tech/hypericum_tc26</a>, pinned at <code>f3f2540</code>.</li>
           <li><a href="https://www.rfc-editor.org/rfc/rfc6986" target="_blank" rel="noopener">RFC 6986 / GOST R 34.11-2012</a> for Streebog.</li>
+          <li><a href="https://tc26.ru/en/about/" target="_blank" rel="noopener">Technical Committee 26’s remit</a>.</li>
+          <li><a href="https://doi.org/10.1007/s11416-024-00520-6" target="_blank" rel="noopener">Turchenko and Grebnev’s Hypericum paper</a>, with address compression and parameter evaluation.</li>
           <li>Stern, <cite>A New Identification Scheme Based on Syndrome Decoding</cite>, CRYPTO 1993.</li>
           <li><a href="./THIRD_PARTY_NOTICES.txt">BSD-2 attribution for the compiled reference code</a>.</li>
         </ul>
@@ -356,7 +359,7 @@ function setKat(selector: string, state: 'running' | 'pass' | 'fail', label: str
 }
 
 function setButtonBusy(button: HTMLButtonElement, busy: boolean, busyLabel: string): void {
-  button.disabled = busy;
+  button.setAttribute('aria-disabled', String(busy));
   button.setAttribute('aria-busy', String(busy));
   const label = button.querySelector<HTMLElement>('.button-label');
   if (!label) return;
@@ -496,7 +499,7 @@ function runCheatingProver(): void {
   }));
   element<HTMLElement>('#cheat-summary').textContent = `This transcript has the right weight but the wrong public syndrome. It can answer ${passed} of ${outcomes.length} challenges.`;
   element<HTMLElement>('#caught-probability').textContent = `${outcomes.length - passed}/${outcomes.length} = ${(caughtPerRound * 100).toFixed(1)}%`;
-  element<HTMLElement>('#repeated-soundness').textContent = `Computed escape chance across 219 independent rounds: ${repeatedEscape.toExponential(2)}.`;
+  element<HTMLElement>('#repeated-soundness').textContent = `Teaching model only. If each of 219 independent uniform challenges has two answerable branches, the chance of passing all rounds is ${repeatedEscape.toExponential(2)}.`;
   element<HTMLElement>('#cheat-result').classList.add('has-result');
 }
 
@@ -617,6 +620,7 @@ function setupReferenceControls(): void {
     }
   });
   shipSign.addEventListener('click', async () => {
+    if (shipSign.getAttribute('aria-busy') === 'true') return;
     const message = shipInput.value;
     const token = shipEvidence.begin(message);
     setButtonBusy(shipSign, true, 'Signing...');
@@ -671,6 +675,7 @@ function setupReferenceControls(): void {
     }
   });
   hyperSign.addEventListener('click', async () => {
+    if (hyperSign.getAttribute('aria-busy') === 'true') return;
     const message = hyperInput.value;
     const token = hyperEvidence.begin(message);
     setButtonBusy(hyperSign, true, 'Signing in worker...');

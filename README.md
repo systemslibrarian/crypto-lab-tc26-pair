@@ -19,8 +19,10 @@ decoding: the signer proves knowledge of a low-weight vector whose syndrome
 equals a public value, without revealing that witness. The witness is not a
 codeword — a codeword's syndrome is zero, and the public syndrome here is not.
 
-Hypericum follows the stateless hash-signature design family associated with
-SPHINCS+: FORS+C trees, WOTS+C chains, and an XMSS hypertree. The pinned
+Hypericum builds on SPHINCS+ and SPHINCS+C, with FORS+C trees, WOTS+C chains,
+and an XMSS hypertree. Its [designers’ paper](https://doi.org/10.1007/s11416-024-00520-6)
+describes address compression and parameter choices alongside the hash
+instantiation. The pinned
 `m_128_20` implementation uses Streebog-256 in tree and chain hash roles and
 Streebog-512 for message hashing. The demo imports the same `@li0ard/streebog`
 package as the related World Hashes lab for its inspectable hash slots, while
@@ -74,6 +76,12 @@ real verifiers reject changed signatures.
 - **Large signatures** — the deterministic Shipovnik fixture is 805,868 bytes;
   its API reserves a 1,072,662-byte maximum. Correct verification does not make
   that bandwidth cost disappear.
+- **Shipovnik reference security** — Fireblocks reported practical signature
+  forgery in both published Shipovnik reference implementations on September
+  28, 2026. A passing sample shows that the verifier accepts that sample. The
+  repeated-round probability applies only to the teaching model with two
+  answerable branches and independent uniform challenges. See the
+  [Shipovnik security summary](https://quantumalliance.foundation/registry/algorithms/shipovnik/).
 - **Slow portable signing** — measured cold/warm Hypericum `m_128_20` WASM
   fixture runs took 11–83 seconds on the development machine. Signing runs in a
   worker and never substitutes a fake signature while waiting.
@@ -87,7 +95,8 @@ real verifiers reject changed signatures.
 
 ## Real-World Usage
 
-TC26 is Russia's cryptographic standardization body. Shipovnik and Hypericum
+Russia’s [Technical Committee 26](https://tc26.ru/en/about/) develops cryptography
+standards and supports the national standardization body. Shipovnik and Hypericum
 are post-quantum signature proposals developed by Kryptonite/QApp and published
 with open BSD-2-Clause C reference implementations. This lab presents that
 provenance neutrally and makes no claim that either proposal is superior to a
