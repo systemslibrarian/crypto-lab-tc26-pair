@@ -62,7 +62,7 @@ app.innerHTML = `
       </div>
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
-        <p class="cl-hero-why-text">Quantum computers already exist. These signatures run on ordinary computers and aim to resist even a future quantum machine capable of threatening deployed RSA signatures. This pair puts a national hash inside a familiar stateless tree and turns a code-based proof into a signature.</p>
+        <p class="cl-hero-why-text">Quantum computers already exist. Even a fault-tolerant one may be too small or slow for Q-Day, when it could forge signatures for deployed keys such as RSA. These signatures run on ordinary computers and aim to resist such forgeries. This pair puts a national hash inside a familiar stateless tree and turns a code-based proof into a signature.</p>
       </aside>
     </div>
 
