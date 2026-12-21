@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Stern identification construction",
+    "citation": "Jacques Stern. A new identification scheme based on syndrome decoding. Advances in Cryptology — CRYPTO’ 93, 1994, pp. 13-21.",
+    "doi": "10.1007/3-540-48329-2_2",
+    "catalogId": "CL22155",
+    "checkedUtc": "2026-12-21",
+    "note": "Original identification-protocol reference for the Shipovnik round lesson; the later signature proposal is a separate construction."
+  },
+  {
+    "label": "Hypericum construction paper",
+    "citation": "Oleg Turchenko, Sergey Grebnev. Hypericum: a post-quantum digital signature for standardization in Russia. Journal of Computer Virology and Hacking Techniques, 2024, pp. 455-483.",
+    "doi": "10.1007/s11416-024-00520-6",
+    "catalogId": "CL31154",
+    "checkedUtc": "2026-12-21",
+    "note": "Published design reference already named by the lab; it does not identify every later proposal or implementation version."
+  },
+  {
+    "label": "Streebog hash specification",
+    "citation": "V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013.",
+    "doi": "10.17487/RFC6986",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "note": "Informational RFC documenting the hash function used by the lesson."
+  }
+]

@@ -186,3 +186,15 @@ binary changed. This establishes correspondence in that observed environment;
 it does not identify the original compiler or assert cryptographic assurance.
 The earlier CI build with selected Emscripten 4.0.23 produced different bytes
 for both artifacts; that separate environment remains unreproduced.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Stern identification construction.** Jacques Stern. A new identification scheme based on syndrome decoding. Advances in Cryptology — CRYPTO’ 93, 1994, pp. 13-21. [doi:10.1007/3-540-48329-2_2](https://doi.org/10.1007/3-540-48329-2_2). Original identification-protocol reference for the Shipovnik round lesson; the later signature proposal is a separate construction.
+- **Hypericum construction paper.** Oleg Turchenko, Sergey Grebnev. Hypericum: a post-quantum digital signature for standardization in Russia. Journal of Computer Virology and Hacking Techniques, 2024, pp. 455-483. [doi:10.1007/s11416-024-00520-6](https://doi.org/10.1007/s11416-024-00520-6). Published design reference already named by the lab; it does not identify every later proposal or implementation version.
+- **Streebog hash specification.** V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. [doi:10.17487/RFC6986](https://doi.org/10.17487/RFC6986). Informational RFC documenting the hash function used by the lesson.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

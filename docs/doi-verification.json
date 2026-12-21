@@ -1,0 +1,62 @@
+{
+  "checkedUtc": "2026-12-21T12:02:46.831037+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL22155",
+      "catalogRowAtCheck": 46953,
+      "doi": "10.1007/3-540-48329-2_2",
+      "crossrefDoi": "10.1007/3-540-48329-2_2",
+      "title": "A new identification scheme based on syndrome decoding",
+      "authors": [
+        "Jacques Stern"
+      ],
+      "year": 1994,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology — CRYPTO’ 93",
+      "crossrefPages": "13-21",
+      "officialSource": "http://link.springer.com/10.1007/3-540-48329-2_2",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-48329-2_2",
+      "editionNote": "Bibliographic construction/standard reference only; shipped reference artifacts, security updates and experimental claims are unchanged."
+    },
+    {
+      "catalogId": "CL31154",
+      "catalogRowAtCheck": 57536,
+      "doi": "10.1007/s11416-024-00520-6",
+      "crossrefDoi": "10.1007/s11416-024-00520-6",
+      "title": "Hypericum: a post-quantum digital signature for standardization in Russia",
+      "authors": [
+        "Oleg Turchenko",
+        "Sergey Grebnev"
+      ],
+      "year": 2024,
+      "publisher": "Springer Science and Business Media LLC",
+      "venue": "Journal of Computer Virology and Hacking Techniques",
+      "crossrefPages": "455-483",
+      "officialSource": "https://link.springer.com/10.1007/s11416-024-00520-6",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/s11416-024-00520-6",
+      "editionNote": "Bibliographic construction/standard reference only; shipped reference artifacts, security updates and experimental claims are unchanged."
+    },
+    {
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "doi": "10.17487/RFC6986",
+      "crossrefDoi": "10.17487/rfc6986",
+      "title": "GOST R 34.11-2012: Hash Function",
+      "authors": [
+        "A. Degtyarev"
+      ],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "venue": "RFC 6986",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc6986",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6986",
+      "editionNote": "Bibliographic construction/standard reference only; shipped reference artifacts, security updates and experimental claims are unchanged. The official RFC byline includes editor V. Dolmatov; Crossref lists only author A. Degtyarev.",
+      "editors": [
+        "V. Dolmatov"
+      ],
+      "catalogIdentityStatus": "Unresolved after bounded DOI searches; no absence claim."
+    }
+  ]
+}
