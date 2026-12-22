@@ -22,5 +22,21 @@
     "catalogId": null,
     "checkedUtc": "2026-12-21",
     "note": "Informational RFC documenting the hash function used by the lesson."
+  },
+  {
+    "label": "Original Fiat–Shamir approach",
+    "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987.",
+    "doi": "10.1007/3-540-47721-7_12",
+    "catalogId": "CL14559",
+    "checkedUtc": "2026-12-22",
+    "note": "The original Fiat–Shamir approach grounds the identification-to-signature step illustrated for Shipovnik’s Stern-protocol lineage. The complete proposal separately fixes repetitions, encodings and its proof assumptions."
+  },
+  {
+    "label": "SLH-DSA comparison standard",
+    "citation": "National Institute of Standards and Technology (US). Stateless Hash-Based Digital Signature Standard. FIPS 205, NIST, 2024.",
+    "doi": "10.6028/NIST.FIPS.205",
+    "catalogId": "CL11486",
+    "checkedUtc": "2026-12-22",
+    "note": "The defining SLH-DSA standard for the existing Hypericum-versus-SLH-DSA comparison. Hypericum’s Streebog-based formats and construction remain distinct; this reference does not make its implementation SLH-DSA-conformant."
   }
 ]
