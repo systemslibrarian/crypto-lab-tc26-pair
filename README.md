@@ -119,12 +119,6 @@ npm run fixtures:generate
 
 No backend or environment variables are required.
 
-## Related Demos
-
-- [Sphincs Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/) — SLH-DSA/SPHINCS+ and its SHA-256 Merkle/WOTS+ structure.
-- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/) — Streebog-256 and Streebog-512 alongside other national hash standards.
-- [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) — the full browser-demo catalog.
-
 ## Build & Verify
 
 The production type-check uses the native TypeScript 7 compiler. Streebog
@@ -191,12 +185,28 @@ for both artifacts; that separate environment remains unreproduced.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Stern identification construction.** Jacques Stern. A new identification scheme based on syndrome decoding. Advances in Cryptology — CRYPTO’ 93, 1994, pp. 13-21. [doi:10.1007/3-540-48329-2_2](https://doi.org/10.1007/3-540-48329-2_2). Original identification-protocol reference for the Shipovnik round lesson; the later signature proposal is a separate construction.
+- **Original Fiat–Shamir approach.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). The original Fiat–Shamir approach grounds the identification-to-signature step illustrated for Shipovnik’s Stern-protocol lineage. The complete proposal separately fixes repetitions, encodings and its proof assumptions.
+- **Information-set decoding attack (BJMM).** Anja Becker, Antoine Joux, Alexander May, Alexander Meurer. Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding. Advances in Cryptology — EUROCRYPT 2012, pp. 520–536, 2012. [doi:10.1007/978-3-642-29011-4_31](https://doi.org/10.1007/978-3-642-29011-4_31). Improves information-set decoding for random binary linear codes, the generic attack on syndrome decoding: finding a low-weight vector with a given syndrome is what recovering a Shipovnik signing key would take, a search the n = 12 teaching round keeps small enough to inspect.
 - **Hypericum construction paper.** Oleg Turchenko, Sergey Grebnev. Hypericum: a post-quantum digital signature for standardization in Russia. Journal of Computer Virology and Hacking Techniques, 2024, pp. 455-483. [doi:10.1007/s11416-024-00520-6](https://doi.org/10.1007/s11416-024-00520-6). Published design reference already named by the lab; it does not identify every later proposal or implementation version.
 - **Streebog hash specification.** V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. [doi:10.17487/RFC6986](https://doi.org/10.17487/RFC6986). Informational RFC documenting the hash function used by the lesson.
-- **Original Fiat–Shamir approach.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). The original Fiat–Shamir approach grounds the identification-to-signature step illustrated for Shipovnik’s Stern-protocol lineage. The complete proposal separately fixes repetitions, encodings and its proof assumptions.
+- **Preimage cryptanalysis of reduced-round Streebog.** Jialiang Hua, Xiaoyang Dong, Siwei Sun, Zhiyu Zhang, Lei Hu, Xiaoyun Wang. Improved MITM Cryptanalysis on Streebog. IACR Transactions on Symmetric Cryptology, 2022(2), pp. 63–91, 2022. [doi:10.46586/tosc.v2022.i2.63-91](https://doi.org/10.46586/tosc.v2022.i2.63-91). Meet-in-the-middle preimage attacks on reduced-round Streebog, reaching 7.5 rounds of the Streebog-256 compression function and 8.5 rounds of Streebog-512, not the full 12-round hash the lab runs; they test the hash assumption that Hypericum’s Streebog-256 chains and trees rest on.
 - **SLH-DSA comparison standard.** National Institute of Standards and Technology (US). Stateless Hash-Based Digital Signature Standard. FIPS 205, NIST, 2024. [doi:10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205). The defining SLH-DSA standard for the existing Hypericum-versus-SLH-DSA comparison. Hypericum’s Streebog-based formats and construction remain distinct; this reference does not make its implementation SLH-DSA-conformant.
+- **Hash-instantiation attack on SPHINCS+.** Ray Perlner, John Kelsey, David Cooper. Breaking Category Five SPHINCS+ with SHA-256. Post-Quantum Cryptography (PQCrypto 2022), pp. 501–522, 2022. [doi:10.1007/978-3-031-17234-2_23](https://doi.org/10.1007/978-3-031-17234-2_23). An attack on SPHINCS+ at its highest security category when it is instantiated with SHA-256: the same tree framework can lose security through its choice of hash, the step where Hypericum substitutes Streebog and where The Mirror sets it beside SLH-DSA.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [SPHINCS+ Ledger](https://systemslibrarian.github.io/crypto-lab-sphincs-ledger/)
+- [World Hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/)
+- [KpqC Pair](https://systemslibrarian.github.io/crypto-lab-kpqc-pair/)
+- [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
+
+<!-- END GENERATED RELATED DEMOS -->

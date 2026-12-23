@@ -96,6 +96,67 @@
       "checkedUtc": "2026-12-22T03:12:15.505145+00:00",
       "catalogRowAtCheck": 35052,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "catalogId": "CL9723",
+      "doi": "10.1007/978-3-642-29011-4_31",
+      "title": "Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding",
+      "authors": [
+        "Anja Becker",
+        "Antoine Joux",
+        "Alexander May",
+        "Alexander Meurer"
+      ],
+      "year": 2012,
+      "venue": "Advances in Cryptology — EUROCRYPT 2012",
+      "publisher": "Springer Science+Business Media",
+      "pages": "520-536",
+      "abstractSource": "OpenAlex holds no abstract for this DOI, and a title search found no other OpenAlex record of the paper with one. The note states only the paper's subject, which its title names, and how it connects to this lab.",
+      "citation": "Anja Becker, Antoine Joux, Alexander May, Alexander Meurer. Decoding Random Binary Linear Codes in 2^(n/20): How 1 + 1 = 0 Improves Information Set Decoding. Advances in Cryptology — EUROCRYPT 2012, pp. 520–536, 2012.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23. Work identity only; no PDF byte-equivalence claim.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-29011-4_31"
+    },
+    {
+      "catalogId": "CL9552",
+      "doi": "10.46586/tosc.v2022.i2.63-91",
+      "title": "Improved MITM Cryptanalysis on Streebog",
+      "authors": [
+        "Jialiang Hua",
+        "Xiaoyang Dong",
+        "Siwei Sun",
+        "Zhiyu Zhang",
+        "Lei Hu",
+        "Xiaoyun Wang"
+      ],
+      "year": 2022,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "publisher": "Ruhr University Bochum",
+      "pages": "63-91",
+      "abstractSource": "OpenAlex record for this DOI.",
+      "citation": "Jialiang Hua, Xiaoyang Dong, Siwei Sun, Zhiyu Zhang, Lei Hu, Xiaoyun Wang. Improved MITM Cryptanalysis on Streebog. IACR Transactions on Symmetric Cryptology, 2022(2), pp. 63–91, 2022.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23. Work identity only; no PDF byte-equivalence claim.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2022.i2.63-91"
+    },
+    {
+      "catalogId": "CL3409",
+      "doi": "10.1007/978-3-031-17234-2_23",
+      "title": "Breaking Category Five SPHINCS+ with SHA-256",
+      "authors": [
+        "Ray Perlner",
+        "John Kelsey",
+        "David Cooper"
+      ],
+      "year": 2022,
+      "venue": "Post-Quantum Cryptography (PQCrypto 2022)",
+      "publisher": "Springer Science+Business Media",
+      "pages": "501-522",
+      "abstractSource": "OpenAlex holds no abstract for this DOI, and a title search found no other OpenAlex record of the paper with one. The note states only the paper's subject, which its title names, and how it connects to this lab.",
+      "citation": "Ray Perlner, John Kelsey, David Cooper. Breaking Category Five SPHINCS+ with SHA-256. Post-Quantum Cryptography (PQCrypto 2022), pp. 501–522, 2022.",
+      "checkedUtc": "2026-12-23",
+      "catalogIdentityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23. Work identity only; no PDF byte-equivalence claim.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-17234-2_23"
     }
   ],
   "catalogSelection": {
@@ -133,8 +194,30 @@
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
         "selectionReason": "The defining SLH-DSA standard for the existing Hypericum-versus-SLH-DSA comparison. Hypericum’s Streebog-based formats and construction remain distinct; this reference does not make its implementation SLH-DSA-conformant."
+      },
+      {
+        "catalogId": "CL9723",
+        "doi": "10.1007/978-3-642-29011-4_31",
+        "identityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23. Work identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Improves information-set decoding for random binary linear codes, the generic attack on syndrome decoding: finding a low-weight vector with a given syndrome is what recovering a Shipovnik signing key would take, a search the n = 12 teaching round keeps small enough to inspect."
+      },
+      {
+        "catalogId": "CL9552",
+        "doi": "10.46586/tosc.v2022.i2.63-91",
+        "identityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23. Work identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Meet-in-the-middle preimage attacks on reduced-round Streebog, reaching 7.5 rounds of the Streebog-256 compression function and 8.5 rounds of Streebog-512, not the full 12-round hash the lab runs; they test the hash assumption that Hypericum’s Streebog-256 chains and trees rest on."
+      },
+      {
+        "catalogId": "CL3409",
+        "doi": "10.1007/978-3-031-17234-2_23",
+        "identityStatus": "Title, year and first author matched the Master Catalog row and the OpenAlex record on 2026-12-23. Work identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "An attack on SPHINCS+ at its highest security category when it is instantiated with SHA-256: the same tree framework can lose security through its choice of hash, the step where Hypericum substitutes Streebog and where The Mirror sets it beside SLH-DSA."
       }
     ]
   },
-  "enrichmentScope": "Minimum-four relevant Master Catalog work selections for signature constructions and their implementation components. Original construction papers, implementation research and normative standards preferred. Historical construction and optimization readings are distinct from the current implementation specifications; no cryptanalytic curation or new scientific acceptance credit."
+  "enrichmentScope": "Minimum-four relevant Master Catalog work selections for signature constructions and their implementation components. Original construction papers, implementation research and normative standards preferred. Historical construction and optimization readings are distinct from the current implementation specifications; no cryptanalytic curation or new scientific acceptance credit.",
+  "researchPass": {
+    "checkedUtc": "2026-12-23",
+    "scope": "Adds three attack and cryptanalysis papers to Further reading (information-set decoding, reduced-round Streebog preimages, the SPHINCS+ SHA-256 category-five attack). Each DOI, title, year and first author was checked against its Master Catalog row and its OpenAlex record; Crossref and publisher pages could not be reached from the checking environment. The earlier selections above are unchanged."
+  }
 }
