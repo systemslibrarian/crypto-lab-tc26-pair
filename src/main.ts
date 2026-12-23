@@ -2,12 +2,9 @@ import {
   BadgeCheck,
   ExternalLink,
   FileSignature,
-  GitBranch,
-  Hash,
   Menu,
   Play,
   RefreshCw,
-  Scale,
   ShieldCheck,
   TriangleAlert,
   createIcons,
@@ -66,16 +63,11 @@ app.innerHTML = `
       </aside>
     </div>
 
-    <nav class="pane-tabs" role="tablist" aria-label="TC26 signature labs">
-      <button class="pane-tab is-active" id="tab-shipovnik" role="tab" aria-selected="true" aria-controls="panel-shipovnik" data-pane="shipovnik">
-        <i data-lucide="git-branch" aria-hidden="true"></i><span>Shipovnik</span>
-      </button>
-      <button class="pane-tab" id="tab-hypericum" role="tab" aria-selected="false" aria-controls="panel-hypericum" data-pane="hypericum" tabindex="-1">
-        <i data-lucide="hash" aria-hidden="true"></i><span>Hypericum</span>
-      </button>
-      <button class="pane-tab" id="tab-mirror" role="tab" aria-selected="false" aria-controls="panel-mirror" data-pane="mirror" tabindex="-1">
-        <i data-lucide="scale" aria-hidden="true"></i><span>The Mirror</span>
-      </button>
+    <!-- The exhibit strip: one numbered tab per exhibit. The number is aria-hidden, so each tab is named by its title. -->
+    <nav class="exhibit-strip" role="tablist" aria-label="TC26 signature labs">
+      <button class="exhibit-strip-item is-active" id="tab-shipovnik" role="tab" aria-selected="true" aria-controls="panel-shipovnik" data-pane="shipovnik"><span class="exhibit-strip-num" aria-hidden="true">01</span> Shipovnik</button>
+      <button class="exhibit-strip-item" id="tab-hypericum" role="tab" aria-selected="false" aria-controls="panel-hypericum" data-pane="hypericum" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Hypericum</button>
+      <button class="exhibit-strip-item" id="tab-mirror" role="tab" aria-selected="false" aria-controls="panel-mirror" data-pane="mirror" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> The Mirror</button>
     </nav>
 
     <section class="pane" id="panel-shipovnik" role="tabpanel" aria-labelledby="tab-shipovnik">
@@ -301,12 +293,9 @@ createIcons({
     BadgeCheck,
     ExternalLink,
     FileSignature,
-    GitBranch,
-    Hash,
     Menu,
     Play,
     RefreshCw,
-    Scale,
     ShieldCheck,
     TriangleAlert,
   },
@@ -386,7 +375,13 @@ function setupTabs(): void {
     tab.focus();
   };
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => activate(tab));
+    // A click shows the tab's panel and brings the panel's top to just under the
+    // sticky top bar (the panels' scroll-margin-top). Arrow keys leave the page
+    // where it is, so the strip stays in view.
+    tab.addEventListener('click', () => {
+      activate(tab);
+      element<HTMLElement>(`#${tab.getAttribute('aria-controls') ?? ''}`).scrollIntoView({ block: 'start' });
+    });
     tab.addEventListener('keydown', (event) => {
       const offset = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
       if (offset !== 0) {

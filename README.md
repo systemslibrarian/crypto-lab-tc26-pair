@@ -158,11 +158,6 @@ about 200 ms per operation. Cold and warm runs of the complete portable
 Hypericum fixture path measured 11–83 seconds. Browser timings vary; all
 expensive work runs in workers so interaction remains responsive.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
 ### Rebuild evidence
 
 `python3 scripts/check-wasm-provenance.py --check` checks fingerprints only.
@@ -210,3 +205,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Syndrome Drain](https://systemslibrarian.github.io/crypto-lab-syndrome-drain/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
